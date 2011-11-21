@@ -1,1 +1,100 @@
-Welcome to the Dynmap-WorldGuard wiki!
+This plugin supports the display of regions defined in the WorldGuard plugin.  Both cuboid and polygon regions are supported.  The configuration is found in the **config.yml** file, found in the _plugins/Dynmap-WorldGuard_ directory.  The default config.yml content is:
+
+    # Dynmap-WorldGuard configuration
+    #
+    update:
+      # Seconds between checks for Residence updates
+      period: 300
+
+    layer:
+      name: "Residence"
+      # Make mobs layer hidden by default
+      hidebydefault: false
+      # ordering priority in layer menu (low goes before high - default is 0)
+      layerprio: 1
+
+    # Set true to show 3D volumes for zones
+    use3dregions: false
+
+    # Format for popup - substitute values for macros
+    infowindow: '<div class="infowindow"><span style="font-size:120%;">%regionname%</span><br /> Owner <span style="font-weight:bold;">%playerowners%</span><br />Flags<br /><span style="font-weight:bold;">%flags%</span></div>'
+
+    regionstyle:
+      strokeColor: "#FF0000"
+      strokeOpacity: 0.8
+      strokeWeight: 3
+      fillColor: "#FF0000"
+      fillOpacity: 0.35
+  
+    # Optional setting to limit which regions to show, by name - if commented out, all regions are shown
+    #visibleregions:
+    # - homebase
+    # - miningsite
+    # - area.subzone1
+  
+    # Optional setting to hide specific regions, by name
+    #hiddenregions:
+    # - hiddenplace
+    # - secretsite
+  
+    # Optional per-region overrides for regionstyle (any defined replace those in regionstyle)
+    #customstyle:
+    # homebase:
+    # strokeColor: "#00FF00"
+    # homebase.sub1:
+    # strokeColor: "#007F00"
+
+The settings for this plugin are defined below:
+
+* _update_ : The settings in this section control details of how and when updates from WorldGuard are processed.  The following settings are defined:
+
+    * _period_ : This specifies the number of seconds between checks of the WorldGuard configuration.
+
+* _use3dregions_ : If set to _true_, the regions will be presented with their vertical limits shown (as a cubiod or other volume).  If set to _false_, the region is shown 2D at a position corresponding to average ground level (Y=64).
+
+* _infowindow_ : this setting controls the generation of the HTML within the popup window displayed with the region is clicked.  Several substitution macros are supported, which will be resolved into appropriate data specific to the region being displayed:
+
+    + %regionname% - the name of the region or region.subzone
+
+    + %playerowners% - the names of the players that own the region
+
+    + %groupowners% - the names of the groups that own the region
+
+    + %playermembers% - the names of the players that are members of the region
+
+    + %groupmembers% - the names of the groups that are members of the region
+
+    + %priority% - the priority of the region
+
+    + %parent% - the name of the parent region of the group, if any
+
+    + $flags% - the various attribute flags for the region
+
+* _regionstyle_ : this is a map of attributes used for describing the coloring of the outline and fill for the regions being presented.  The attributes include:
+
+    + _strokeColor_ : this specified the color of the outline of the regions
+
+    + _strokeOpacity_ : this specifies how opaque the outline is (0.0 = transparent, 1.0 = solid)
+
+    + _strokeWeight_ : this specifies the thickness of the outline
+
+    + _fillColor_ : this specifies the color used to fill the interior of the region
+
+    + _fillOpacity_ : this specifies how opaque the fill color is (0.0 = transparent, 1.0 = solid)
+
+* _visibleregions_ : this optional parameter, if defined, is used to provide a list of region names to be shown (any not on the list will not be shown).  If the _visibleregions_ attribute is not defined (the default), all regions will be shown.  
+
+* _hiddenregions_ : this optional parameter, if defined, is used to provide a list of region names to NOT be shown.
+
+* _customstyle_ : this optional parameter, if defined, allows the _regionstyle_ attributes used for specific regions to be overridden.  The sections under the _customstyle_ correspond to the name of the region to be customized, and the attributes within that section are the style settings (_strokeColor_, _strokeOpacity_, _strokeWeight_, _fillColor_, _fillOpacity_) that will be used in place of the defaults from the _regionstyle_ setting.
+
+* _layer_ : This section controls display of the layer on the Dynmap maps,  The attributes defined within the section include:
+
+    * _label_ : Name of the layer (controls what is shown on the layer selector).
+
+    * _hidebydefault_ : this optional parameter, if defined and set to true, changes the default visibility state for the map layer with the region information to be hidden.  The layer can still be made visible with the layer control on the web client UI.
+
+    * _layerprio_ : this optional parameter provides an ordering weight for the layer in the layer selection control, which orders from lowest to highest _layerprio_ (and then alphabetically for equal priority layers).  Default is 1.
+
+* _customstyle_ : this optional parameter, if defined, allows the _regionstyle_ attributes used for specific regions to be overridden.  The sections under the _customstyle_ correspond to the name of the region to be customized, and the attributes within that section are the style settings (_strokeColor_, _strokeOpacity_, _strokeWeight_, _fillColor_, _fillOpacity_) that will be used in place of the defaults from the _regionstyle_ setting.
+
