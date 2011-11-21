@@ -7,11 +7,11 @@ This plugin supports the display of regions defined in the WorldGuard plugin.  B
       period: 300
 
     layer:
-      name: "Residence"
+      name: "WorldGuard"
       # Make mobs layer hidden by default
       hidebydefault: false
       # ordering priority in layer menu (low goes before high - default is 0)
-      layerprio: 1
+      layerprio: 0
 
     # Set true to show 3D volumes for zones
     use3dregions: false
