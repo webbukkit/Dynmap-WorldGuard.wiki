@@ -27,22 +27,17 @@ This plugin supports the display of regions defined in the WorldGuard plugin.  B
       fillOpacity: 0.35
   
     # Optional setting to limit which regions to show, by name - if commented out, all regions are shown
-    #visibleregions:
-    # - homebase
-    # - miningsite
-    # - area.subzone1
+    visibleregions: [ ]
   
     # Optional setting to hide specific regions, by name
-    #hiddenregions:
-    # - hiddenplace
-    # - secretsite
+    hiddenregions: [ ]
   
     # Optional per-region overrides for regionstyle (any defined replace those in regionstyle)
-    #customstyle:
-    # homebase:
-    # strokeColor: "#00FF00"
-    # homebase.sub1:
-    # strokeColor: "#007F00"
+    custstyle:
+      homebase:
+        strokeColor: "#00FF00"
+      homebase.sub1:
+        strokeColor: "#007F00"
 
 The settings for this plugin are defined below:
 
@@ -86,7 +81,7 @@ The settings for this plugin are defined below:
 
 * _hiddenregions_ : this optional parameter, if defined, is used to provide a list of region names to NOT be shown.
 
-* _customstyle_ : this optional parameter, if defined, allows the _regionstyle_ attributes used for specific regions to be overridden.  The sections under the _customstyle_ correspond to the name of the region to be customized, and the attributes within that section are the style settings (_strokeColor_, _strokeOpacity_, _strokeWeight_, _fillColor_, _fillOpacity_) that will be used in place of the defaults from the _regionstyle_ setting.
+* _custstyle_ : this optional parameter, if defined, allows the _regionstyle_ attributes used for specific regions to be overridden.  The sections under the _custstyle_ correspond to the name of the region to be customized, and the attributes within that section are the style settings (_strokeColor_, _strokeOpacity_, _strokeWeight_, _fillColor_, _fillOpacity_) that will be used in place of the defaults from the _regionstyle_ setting.
 
 * _layer_ : This section controls display of the layer on the Dynmap maps,  The attributes defined within the section include:
 
