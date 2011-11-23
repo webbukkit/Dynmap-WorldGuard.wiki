@@ -3,7 +3,7 @@ This plugin supports the display of regions defined in the WorldGuard plugin.  B
     # Dynmap-WorldGuard configuration
     #
     update:
-      # Seconds between checks for Residence updates
+      # Seconds between checks for WorldGuard updates
       period: 300
 
     layer:
@@ -68,7 +68,7 @@ The settings for this plugin are defined below:
 
     + %parent% - the name of the parent region of the group, if any
 
-    + $flags% - the various attribute flags for the region
+    + %flags% - the various attribute flags for the region
 
 * _regionstyle_ : this is a map of attributes used for describing the coloring of the outline and fill for the regions being presented.  The attributes include:
 
@@ -95,6 +95,3 @@ The settings for this plugin are defined below:
     * _hidebydefault_ : this optional parameter, if defined and set to true, changes the default visibility state for the map layer with the region information to be hidden.  The layer can still be made visible with the layer control on the web client UI.
 
     * _layerprio_ : this optional parameter provides an ordering weight for the layer in the layer selection control, which orders from lowest to highest _layerprio_ (and then alphabetically for equal priority layers).  Default is 1.
-
-* _customstyle_ : this optional parameter, if defined, allows the _regionstyle_ attributes used for specific regions to be overridden.  The sections under the _customstyle_ correspond to the name of the region to be customized, and the attributes within that section are the style settings (_strokeColor_, _strokeOpacity_, _strokeWeight_, _fillColor_, _fillOpacity_) that will be used in place of the defaults from the _regionstyle_ setting.
-
