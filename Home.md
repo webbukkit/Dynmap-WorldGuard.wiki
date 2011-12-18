@@ -83,9 +83,19 @@ The settings for this plugin are defined below:
 
     + _fillOpacity_ : this specifies how opaque the fill color is (0.0 = transparent, 1.0 = solid)
 
-* _visibleregions_ : this optional parameter, if defined, is used to provide a list of region names to be shown (any not on the list will not be shown).  If the _visibleregions_ attribute is not defined (the default), all regions will be shown.  
+* _visibleregions_ : this optional parameter, if defined, is used to provide a list of region names to be shown (any not on the list will not be shown).  If the _visibleregions_ attribute is not defined (the default), all regions will be shown.  Value is a string list, which can either be formatted as '[ "region1", "region2", "region3" ]', or as a multi-line list of string:
 
-* _hiddenregions_ : this optional parameter, if defined, is used to provide a list of region names to NOT be shown.
+>     visibleregions:
+>       - region1
+>       - region2
+>       - region3
+
+* _hiddenregions_ : this optional parameter, if defined, is used to provide a list of region names to NOT be shown.  Value is a string list, which can either be formatted as '[ "hiddenregion1", "hiddenregion2" ]', or as a multi-line list of string:
+
+
+>     hiddenregions:
+>       - hiddenregion1
+>       - hiddenregion2
 
 * _custstyle_ : this optional parameter, if defined, allows the _regionstyle_ attributes used for specific regions to be overridden.  The sections under the _custstyle_ correspond to the name of the region to be customized, and the attributes within that section are the style settings (_strokeColor_, _strokeOpacity_, _strokeWeight_, _fillColor_, _fillOpacity_) that will be used in place of the defaults from the _regionstyle_ setting.  As of 0.12, if the name of the region contains a '|' (pipe), the '|' is treated as a wildcard and any region name starting with the string before the pipe and ending with the string after the pipe will match and receive the style.  Wildcard matches are checked after non-wildcard matches, so non-wildcard matches have higher priority.
 
