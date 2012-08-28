@@ -21,6 +21,7 @@ This plugin supports the display of regions defined in the WorldGuard plugin.  B
 
     regionstyle:
       strokeColor: "#FF0000"
+      unownedStrokeColor: "#00FF00"
       strokeOpacity: 0.8
       strokeWeight: 3
       fillColor: "#FF0000"
@@ -77,6 +78,8 @@ The settings for this plugin are defined below:
 * _regionstyle_ : this is a map of attributes used for describing the coloring of the outline and fill for the regions being presented.  The attributes include:
 
     + _strokeColor_ : this specified the color of the outline of the regions
+
+    + _unownedStrokeColor_ : this specified the color of the outline of the regions that have no owners
 
     + _strokeOpacity_ : this specifies how opaque the outline is (0.0 = transparent, 1.0 = solid)
 
