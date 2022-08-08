@@ -1,54 +1,54 @@
 This plugin supports the display of regions defined in the WorldGuard plugin.  Both cuboid and polygon regions are supported.  The configuration is found in the **config.yml** file, found in the _plugins/Dynmap-WorldGuard_ directory.  The default config.yml content is:
+```yaml
+# Dynmap-WorldGuard configuration
+#
+update:
+  # Seconds between checks for WorldGuard updates
+  period: 300
 
-    # Dynmap-WorldGuard configuration
-    #
-    update:
-      # Seconds between checks for WorldGuard updates
-      period: 300
+layer:
+  name: "WorldGuard"
+  # Make mobs layer hidden by default
+  hidebydefault: false
+  # ordering priority in layer menu (low goes before high - default is 0)
+  layerprio: 0
 
-    layer:
-      name: "WorldGuard"
-      # Make mobs layer hidden by default
-      hidebydefault: false
-      # ordering priority in layer menu (low goes before high - default is 0)
-      layerprio: 0
+# Set true to show 3D volumes for zones
+use3dregions: false
 
-    # Set true to show 3D volumes for zones
-    use3dregions: false
+# Format for popup - substitute values for macros
+infowindow: '<div class="infowindow"><span style="font-size:120%;">%regionname%</span><br /> Owner <span style="font-weight:bold;">%playerowners%</span><br />Flags<br /><span style="font-weight:bold;">%flags%</span></div>'
 
-    # Format for popup - substitute values for macros
-    infowindow: '<div class="infowindow"><span style="font-size:120%;">%regionname%</span><br /> Owner <span style="font-weight:bold;">%playerowners%</span><br />Flags<br /><span style="font-weight:bold;">%flags%</span></div>'
+regionstyle:
+  strokeColor: "#FF0000"
+  unownedStrokeColor: "#00FF00"
+  strokeOpacity: 0.8
+  strokeWeight: 3
+  fillColor: "#FF0000"
+  fillOpacity: 0.35
 
-    regionstyle:
-      strokeColor: "#FF0000"
-      unownedStrokeColor: "#00FF00"
-      strokeOpacity: 0.8
-      strokeWeight: 3
-      fillColor: "#FF0000"
-      fillOpacity: 0.35
-  
-    # Optional setting to limit which regions to show, by name - if commented out, all regions are shown
-    visibleregions: [ ]
-  
-    # Optional setting to hide specific regions, by name
-    hiddenregions: [ ]
-  
-    # Optional per-region overrides for regionstyle (any defined replace those in regionstyle)
-    # Also support wildcard match - wildcard character is '|' (pipe)
-    custstyle:
-      homebase:
-        strokeColor: "#00FF00"
-      "wildcard|match":
-        strokeColor: "#007F7F"
+# Optional setting to limit which regions to show, by name - if commented out, all regions are shown
+visibleregions: [ ]
 
-    # Optional per-owner overrides for regionstyle (if region has given owner, style overrides those in regionstyle)
-    ownerstyle:
-      kingoftheworld:
-        strokeColor: "#00FF00"
+# Optional setting to hide specific regions, by name
+hiddenregions: [ ]
 
-    # Maximum child depth (1=just top level, 2=top + children of top, etc)
-    maxdepth: 16
+# Optional per-region overrides for regionstyle (any defined replace those in regionstyle)
+# Also support wildcard match - wildcard character is '|' (pipe)
+custstyle:
+  homebase:
+    strokeColor: "#00FF00"
+  "wildcard|match":
+    strokeColor: "#007F7F"
 
+# Optional per-owner overrides for regionstyle (if region has given owner, style overrides those in regionstyle)
+ownerstyle:
+  kingoftheworld:
+    strokeColor: "#00FF00"
+
+# Maximum child depth (1=just top level, 2=top + children of top, etc)
+maxdepth: 16
+```
 The settings for this plugin are defined below:
 
 * _update_ : The settings in this section control details of how and when updates from WorldGuard are processed.  The following settings are defined:
